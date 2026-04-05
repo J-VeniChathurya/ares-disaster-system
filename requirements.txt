@@ -1,0 +1,36 @@
+# ARES — requirements.txt
+# Install with: pip install -r requirements.txt
+# Takes ~5-8 minutes on a fresh environment.
+
+# ── Deep learning ──────────────────────────────────────────────────────────────
+torch>=2.1.0                         # PyTorch (GPU version installed separately — see below)
+torchvision>=0.16.0
+pytorch-lightning>=2.1.0             # Training loop, checkpointing, AMP
+segmentation-models-pytorch>=0.3.3   # EfficientNet-B4 UNet — the ONLY model we use
+torchmetrics>=1.2.0                  # mIoU and F1 metrics during training
+
+# ── Image processing ───────────────────────────────────────────────────────────
+albumentations>=1.3.1                # Augmentation — handles bi-temporal image pairs
+opencv-python>=4.8.0                 # Image loading, mask drawing, contour extraction
+numpy>=1.24.0
+
+# ── Geospatial ─────────────────────────────────────────────────────────────────
+rasterio>=1.3.9                      # Read GeoTIFF with GPS/CRS metadata
+# Note: install GDAL via conda for best results: conda install -c conda-forge gdal
+
+# ── Routing ────────────────────────────────────────────────────────────────────
+networkx>=3.2                        # Graph-based road routing (Dijkstra)
+scikit-image>=0.21                   # Road skeleton (skeletonize)
+
+# ── Dashboard ──────────────────────────────────────────────────────────────────
+streamlit>=1.28.0                    # Web dashboard
+pydeck>=0.8.0                        # 3D map rendering
+
+# ── Utilities ──────────────────────────────────────────────────────────────────
+pandas>=2.0.0
+scikit-learn>=1.3.0                  # train/val split utilities
+tqdm>=4.66.0
+python-dotenv>=1.0.0                 # reads .env file
+
+# ── GPU PyTorch installation (run this INSTEAD of the torch line above on GPU) ──
+# pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121

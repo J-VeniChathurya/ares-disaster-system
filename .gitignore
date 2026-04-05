@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environment
+ares_env/
+venv/
+env/
+
+# Jupyter / cache
+.ipynb_checkpoints/
+
+# Data (very important)
+data/
+*.zip
+
+# Model weights
+models/
+*.ckpt
+*.pth
+
+# Outputs (keep repo clean)
+outputs/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
